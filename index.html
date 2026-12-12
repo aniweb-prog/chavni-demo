@@ -74,7 +74,7 @@ nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1p
 @keyframes sc{to{transform:translateY(16px);opacity:0}}
 @media(max-width:780px){.hero .w{grid-template-columns:1fr}.scr{display:none}}
 </style>
-<nav id="nav"><b class="gold dn">छावणी</b><a class="l" href="#stays">Stays</a><a class="l" href="#life">Experiences</a><a class="l" href="#inc">Inclusions</a><a class="btn" href="#book">Book a stay</a></nav>
+<nav id="nav"><b class="gold dn">छावणी</b><a class="l" href="#stays">Stays</a><a class="l" href="#life">Experiences</a><a class="l" href="#gal">Gallery</a><a class="l" href="#inc">Inclusions</a><a class="btn" href="#book">Book a stay</a></nav>
 <header class="hero"><div class="bgw" id="hbg"><img class="sl on" src="hero.jpg" alt="Chavni tents beneath Lohagad Fort"><img class="sl" src="https://chavni.com/wp-content/uploads/2023/06/Royal-Cart-1.webp" data-f="caravan.jpg" alt=""><img class="sl" src="https://chavni.com/wp-content/uploads/2023/06/Yashwant-Wada.jpg" data-f="wada.jpg" alt=""><img class="sl" src="https://chavni.com/wp-content/uploads/2026/10/royal-rahuti-1.jpeg" data-f="royalrahuti.jpg" alt=""></div><svg class="mand" viewBox="-100 -100 200 200" aria-hidden="true"><g id="mg"></g></svg><canvas id="dust"></canvas>
 <div class="w"><div><p class="mr hs" style="font-size:22px;margin:0 0 10px">॥ स्वराज्याच्या पायथ्याशी ॥</p><span class="scr2 hs" style="transition-delay:.4s">Swagat ahe</span><h1 id="ht">Live a night in the Maratha era</h1><p class="l hs">A heritage resort at the foot of Lohagad Fort near Lonavla, where tents, royal carts and a wada carry the look and feel of the Swarajya, with every modern comfort inside.</p><p class="hs"><a class="btn" href="#stays">Enter the Chavni</a></p></div>
 <div class="glass hs"><div><strong data-c="5">0</strong>ways to stay</div><div><strong data-c="4">0</strong>meals a day included</div><div><strong>1 pm</strong>check in</div><div><strong>11 am</strong>check out</div></div></div><div class="scr"></div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div></header><div id="glow"></div>
@@ -114,7 +114,9 @@ dialog{border:1px solid var(--line);border-radius:var(--r);padding:0;max-width:6
 dialog[open]{opacity:1;transform:none}
 @starting-style{dialog[open]{opacity:0;transform:translateY(30px) scale(.97)}}
 dialog::backdrop{background:rgba(10,2,3,.7);backdrop-filter:blur(6px)}
-dialog .im{height:260px}dialog .bd{padding:24px}
+dialog .im{height:260px}
+.sld{position:relative}.trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:300px}.trk::-webkit-scrollbar{display:none}.trk>div{flex:0 0 100%;scroll-snap-align:start}
+.ar{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(26,7,9,.6);color:var(--gold2);font-size:26px;cursor:pointer;z-index:2}.ar.l{left:10px}.ar.r{right:10px}.cnt{position:absolute;left:14px;bottom:12px;padding:2px 10px;border-radius:999px;background:rgba(26,7,9,.6);font:500 13px Cinzel,serif;color:var(--gold2)}dialog .bd{padding:24px}
 dialog ul{columns:2;padding-left:18px;margin:12px 0;color:var(--mute)}
 dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(26,7,9,.6);color:var(--gold2);font-size:22px;cursor:pointer}
 .price{font:400 26px Cinzel,serif;color:var(--gold2)}
@@ -144,6 +146,20 @@ dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-ra
 </style>
 <section id="life"><div class="w"><div class="orn lab rv">Facilities and excursions</div><h2 class="rv"><span class="scr2">Anubhav</span>Days at the fort's foot</h2><p class="rv" style="max-width:40em;color:var(--mute)">Included with every stay, plus guided treks and village tours you can book ahead.</p>
 <div class="g" id="lg"></div></div></section>
+
+<style>
+#gal .m{columns:4 240px;column-gap:14px;margin-top:36px}
+#gal button{all:unset;display:block;width:100%;margin-bottom:14px;border-radius:16px;overflow:hidden;cursor:zoom-in;break-inside:avoid;border:1px solid var(--line);position:relative}
+#gal button img{height:auto;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.9)}#gal button:hover img{transform:scale(1.06);filter:saturate(1.1)}
+#gal button:focus-visible{outline:3px solid var(--gold2)}
+#lb{max-width:none;width:100vw;height:100vh;max-height:none;margin:0;border:0;border-radius:0;background:rgba(10,2,3,.94);padding:0}
+#lb[open]{display:grid;place-items:center}
+#lb img{max-width:92vw;max-height:84vh;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:lbin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes lbin{from{opacity:0;transform:scale(.92)}}
+#lb .ar{position:fixed}#lb .x{position:fixed}#lb .cnt{position:fixed;left:50%;transform:translateX(-50%);bottom:18px}
+</style>
+<section id="gal"><div class="w"><div class="orn lab rv">Gallery</div><h2 class="rv"><span class="scr2">Darshan</span>Every corner of the Chavni</h2><p class="rv" style="color:var(--mute);max-width:40em">Rooms, courtyards, dining, the museum and the hills around. Tap any photo to see it full screen.</p><div class="m" id="gm"></div></div></section>
+<dialog id="lb" aria-label="Photo viewer"><button class="x" aria-label="Close">×</button><button class="ar l" data-d="-1" aria-label="Previous photo">‹</button><img id="lbi" alt=""><button class="ar r" data-d="1" aria-label="Next photo">›</button><span class="cnt" id="lbc"></span></dialog>
 
 <style>
 #inc{background:var(--bg2)}
@@ -185,11 +201,11 @@ footer{padding:36px 0;color:var(--mute);font-size:16px;border-top:1px solid var(
 <script>{
 const U='https://chavni.com/wp-content/uploads/';
 const stays=[
-{id:'sarja',n:'Sarja Raja',t:'Mini carts on the high ground',p:7600,sz:'130 sq ft',im:U+'2023/12/sarja-raja.jpg',f:'sarja.jpg',d:'Charming mini carts tucked on the higher ground of the resort, for guests who want something different and immersive.',c:'big'},
-{id:'rahuti',n:'Rahuti Tent',t:'Budget heritage tents',p:9500,sz:'225 sq ft + 100 sq ft sit-out',im:U+'2023/06/rahuti-rooms-2.jpg',f:'rahuti.jpg',d:'Luxury double-occupancy tents with attached washroom and an open-air front space. The budget-friendly heritage experience.',c:''},
-{id:'royalrahuti',n:'Royal Rahuti',t:'Larger royal tents',p:14000,sz:'350–400 sq ft + 100 sq ft sit-out',im:U+'2026/10/royal-rahuti-1.jpeg',f:'royalrahuti.jpg',d:'Royal tents with more comfort than the regular Rahuti, attached washroom and open-air front space.',c:''},
-{id:'royalcart',n:'Royal Cart',t:'Private royal caravan',p:15000,sz:'400 sq ft',im:U+'2023/06/Royal-Cart-1.webp',f:'royalcart.jpg',d:'A private royal caravan with attached washroom, rich interiors and wide valley views.',c:'wide'},
-{id:'wada',n:'Yashwantrao Wada',t:'2 bedrooms, private pool, 6 guests',p:40000,sz:'1000 sq ft + 200 sq ft sit-out',im:U+'2023/06/Yashwant-Wada.jpg',f:'wada.jpg',d:'A heritage courtyard home for two or three families: two AC bedrooms, a hall, kitchen and dining, balconies and a private swimming pool. Price covers 6 guests.',c:'big',wada:1}];
+{id:'sarja',g:['2023/12/Tents-and-Carts_-sarja-raja-2-1-scaled.webp', '2023/12/Tents-and-Carts_-sarja-raja-4.webp'],n:'Sarja Raja',t:'Mini carts on the high ground',p:7600,sz:'130 sq ft',im:U+'2023/12/sarja-raja.jpg',f:'sarja.jpg',d:'Charming mini carts tucked on the higher ground of the resort, for guests who want something different and immersive.',c:'big'},
+{id:'rahuti',g:['2023/06/rahuti-rooms-1.webp', '2023/06/rahuti-rooms.webp'],n:'Rahuti Tent',t:'Budget heritage tents',p:9500,sz:'225 sq ft + 100 sq ft sit-out',im:U+'2023/06/rahuti-rooms-2.jpg',f:'rahuti.jpg',d:'Luxury double-occupancy tents with attached washroom and an open-air front space. The budget-friendly heritage experience.',c:''},
+{id:'royalrahuti',g:['2026/10/royal-rahuti-2.jpeg', '2026/10/royal-rahuti-3.jpeg'],n:'Royal Rahuti',t:'Larger royal tents',p:14000,sz:'350–400 sq ft + 100 sq ft sit-out',im:U+'2026/10/royal-rahuti-1.jpeg',f:'royalrahuti.jpg',d:'Royal tents with more comfort than the regular Rahuti, attached washroom and open-air front space.',c:''},
+{id:'royalcart',g:['2023/12/CARTS-IMAGES-e1702984566967.jpg', '2023/12/CARTS-IMAGES-1.webp', '2023/12/WhatsApp-Image-2023-12-19-at-15.14.35_17b6aa5e.jpg'],n:'Royal Cart',t:'Private royal caravan',p:15000,sz:'400 sq ft',im:U+'2023/06/Royal-Cart-1.webp',f:'royalcart.jpg',d:'A private royal caravan with attached washroom, rich interiors and wide valley views.',c:'wide'},
+{id:'wada',g:['2023/06/11.webp', '2023/06/12-1.jpg', '2023/06/13-1.jpg', '2023/06/14-2.jpg', '2023/06/15-1.jpg', '2023/06/16-1.jpg'],n:'Yashwantrao Wada',t:'2 bedrooms, private pool, 6 guests',p:40000,sz:'1000 sq ft + 200 sq ft sit-out',im:U+'2023/06/Yashwant-Wada.jpg',f:'wada.jpg',d:'A heritage courtyard home for two or three families: two AC bedrooms, a hall, kitchen and dining, balconies and a private swimming pool. Price covers 6 guests.',c:'big',wada:1}];
 const am=['King and queen size beds','Attached washroom','Sofa cum bed','Tea, coffee and water','History books','Wi-Fi','Hot and cold AC','Intercom and TV','Outdoor sit-out'];
 const amW=['2 AC bedrooms','Private swimming pool','2 attached washrooms','Living room','Kitchen and dining','Rooms with balcony','Tea, coffee and water','History books','Wi-Fi, intercom and TV'];
 const rs=x=>'₹'+Math.round(x).toLocaleString('en-IN');
@@ -205,9 +221,9 @@ bento.innerHTML=tiles.join('');
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName=='IMG'&&t.dataset.f&&!t.dataset.x){t.dataset.x=1;t.src=t.dataset.f}},true);
 const dlg=document.getElementById('dlg');
 bento.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=stays[b.dataset.i];
- dlg.innerHTML=`<button class="x" aria-label="Close">×</button><div class="im">${img(s.im,s.f,'')}</div><div class="bd"><h3 style="font-size:34px">${s.n}</h3><p style="color:var(--mute)">${s.d}</p><div class="price">${rs(s.p)} + 18% GST = ${rs(s.p*1.18)}</div><small style="color:var(--mute)">Per night, ${s.wada?'6 guests':'2 guests'}, all meals · ${s.sz}</small><ul>${(s.wada?amW:am).map(x=>`<li>${x}</li>`).join('')}</ul><small style="color:var(--mute)">Extra guest: 0–5 free · 6–12 ₹3,500 + tax · 12+ ₹4,500 + tax</small><p><a class="btn" href="#book" data-b="${s.id}">Book ${s.n}</a></p></div>`;
- dlg.showModal();});
-dlg.addEventListener('click',e=>{if(e.target==dlg||e.target.classList.contains('x'))dlg.close();const b=e.target.closest('[data-b]');if(b){sel.value=b.dataset.b;calc();dlg.close();}});
+ dlg.innerHTML=`<button class="x" aria-label="Close">×</button><div class="sld"><div class="trk" id="trk">${[s.im,...s.g.map(x=>U+x)].map((u,j)=>`<div>${img(u,j?s.f:s.f,s.n+' photo '+(j+1))}</div>`).join('')}</div><button class="ar l" data-d="-1" aria-label="Previous photo">‹</button><button class="ar r" data-d="1" aria-label="Next photo">›</button><span class="cnt" id="cnt">1 / ${s.g.length+1}</span></div><div class="bd"><h3 style="font-size:34px">${s.n}</h3><p style="color:var(--mute)">${s.d}</p><div class="price">${rs(s.p)} + 18% GST = ${rs(s.p*1.18)}</div><small style="color:var(--mute)">Per night, ${s.wada?'6 guests':'2 guests'}, all meals · ${s.sz}</small><ul>${(s.wada?amW:am).map(x=>`<li>${x}</li>`).join('')}</ul><small style="color:var(--mute)">Extra guest: 0–5 free · 6–12 ₹3,500 + tax · 12+ ₹4,500 + tax</small><p><a class="btn" href="#book" data-b="${s.id}">Book ${s.n}</a></p></div>`;
+ dlg.showModal();const tr=document.getElementById('trk');tr.addEventListener('scroll',()=>{cnt.textContent=Math.round(tr.scrollLeft/tr.clientWidth)+1+' / '+tr.children.length},{passive:true});});
+dlg.addEventListener('click',e=>{const ar=e.target.closest('.ar');if(ar){const tr=document.getElementById('trk');tr.scrollBy({left:tr.clientWidth*ar.dataset.d,behavior:'smooth'});return}if(e.target==dlg||e.target.classList.contains('x'))dlg.close();const b=e.target.closest('[data-b]');if(b){sel.value=b.dataset.b;calc();dlg.close();}});
 const life=[['Horse riding','For adults and kids'],['Guided jungle walk','One to one and a half hours'],['Heritage museum','Maratha-era objects and stories'],['Indoor games','Table tennis, carrom, cards'],['Flora and fauna session','On screen, every evening'],['Lohagad and Visapur trek','Guided, on request',1],['Bhaja and Karla caves','Guided visit, on request',1],['Village tour','With local rural food',1],['Jungle night trail','Meet the night forest',1],['History storytelling','Lectures and art sessions',1]];
 lg.innerHTML=`<div class="ph rv">${img('fire.jpg','fire.jpg','Fire pit seating on the lawn')}</div>`+life.map(([h,p,r],i)=>`<div class="c rv" style="transition-delay:${(i%3)*.1}s"><h3>${h}${r?'<span class="req">Extra</span>':''}</h3><p>${p}</p></div>`).join('');
 ml.innerHTML=[['Buffet breakfast','8:30 – 10:30 am'],['Buffet lunch','1:00 – 3:00 pm'],['Hi-tea','5:30 – 6:30 pm'],['Buffet dinner','8:30 – 10:30 pm']].map(([a,b])=>`<div class="row"><b>${a}</b><span>${b}</span></div>`).join('');
@@ -233,6 +249,18 @@ if(!RM)setInterval(()=>{sl[si].classList.remove('on');dt[si].classList.remove('o
 let m='';for(let i=0;i<24;i++){const a=i*15;m+=`<g transform="rotate(${a})"><path class="d" d="M0 -20 C 12 -40, 12 -60, 0 -92 C -12 -60, -12 -40, 0 -20"/><circle class="d" cy="-70" r="4"/></g>`}m+='<circle class="d" r="20"/><circle class="d" r="45"/><circle class="d" r="96"/><circle class="d" r="99"/>';mg.innerHTML=m;
 const gl=document.getElementById('glow');if(!RM&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{gl.style.transform=`translate(${e.clientX}px,${e.clientY}px)`},{passive:true});else gl.remove();
 document.querySelectorAll('.orn').forEach(o=>{o.classList.add('rv');io.observe(o)});
+
+
+const GL=['2025/07/facility-pool.jpeg','2023/12/1.webp','2023/06/12-1.jpg','2023/12/2.webp','2025/07/facility-fine-dine.jpeg','2023/12/3.webp','2023/06/Museum-1.jpg','2023/11/5-1.webp','2026/10/royal-rahuti-2.jpeg','2023/12/6-1.webp','2023/06/restaurant-2.jpg','2023/12/7-1.webp','2023/06/14-2.jpg','2023/12/8.webp','2023/06/Museum-2.jpg','2023/12/9.webp','2023/12/10.webp','2026/11/dining-cuisine.jpeg','2023/12/11.webp','2023/06/restaurant-4.jpg','2023/12/12.webp','2023/12/13.webp','2023/06/Museum-3.jpg','2023/12/14.webp','2023/12/15.webp','2023/12/16.webp'].map(x=>U+x);
+const FB=['pool.jpg','hall.jpg','wada.jpg','fire.jpg','caravan.jpg','royalrahuti.jpg','rahuti.jpg','sarja.jpg','royalcart.jpg','night.jpg'];
+gm.innerHTML=GL.map((u,i)=>`<button class="rv" data-g="${i}" aria-label="Open photo ${i+1}">${img(u,FB[i%FB.length],'Chavni photo '+(i+1))}</button>`).join('');
+gm.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const lb=document.getElementById('lb');let gi=0;
+const show=i=>{gi=(i+GL.length)%GL.length;lbi.dataset.x='';lbi.dataset.f=FB[gi%FB.length];lbi.src=GL[gi];lbi.style.animation='none';void lbi.offsetWidth;lbi.style.animation='';lbc.textContent=(gi+1)+' / '+GL.length};
+gm.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){show(+b.dataset.g);lb.showModal()}});
+lb.addEventListener('click',e=>{const a=e.target.closest('.ar');if(a)return show(gi+ +a.dataset.d);if(e.target==lb||e.target.classList.contains('x'))lb.close()});
+addEventListener('keydown',e=>{if(!lb.open)return;if(e.key=='ArrowRight')show(gi+1);if(e.key=='ArrowLeft')show(gi-1)});
+let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(gi+(d<0?1:-1))});
 
 const cv=document.getElementById('dust'),cx=cv.getContext('2d');let P=[];
 const rsz=()=>{cv.width=cv.clientWidth;cv.height=cv.clientHeight;P=Array.from({length:Math.min(110,cv.width/12)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.8+.4,v:Math.random()*.35+.1,o:Math.random()*Math.PI*2}))};
