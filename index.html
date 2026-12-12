@@ -54,6 +54,7 @@ nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1p
 .hero .w{position:relative;z-index:2;width:100%;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}
 .hero h1{font-size:clamp(42px,7vw,92px);line-height:1}
 .hero h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(4deg);filter:blur(6px)}
+.hero h1 span{background:linear-gradient(100deg,#c99a3c,#f7e4a6 45%,#c99a3c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;padding-bottom:.08em}
 .go .hero h1 span{animation:up 1s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes up{to{opacity:1;transform:none;filter:none}}
 .hero p.l{font-size:21px;max-width:32em}
@@ -67,7 +68,7 @@ nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1p
 </style>
 <nav id="nav"><b class="gold">Chavni</b><a class="l" href="#stays">Stays</a><a class="l" href="#life">Experiences</a><a class="l" href="#inc">Inclusions</a><a class="btn" href="#book">Book a stay</a></nav>
 <header class="hero"><div class="bgw" id="hbg"><img src="https://chavni.com/wp-content/uploads/2023/12/JPEG-image-scaled.jpeg" data-f="hero.jpg" alt="Chavni resort beneath Lohagad Fort"></div><canvas id="dust"></canvas>
-<div class="w"><div><p class="mr hs" style="font-size:22px;margin:0 0 10px">॥ स्वराज्याच्या पायथ्याशी ॥</p><h1 class="gold" id="ht">Live a night in the Maratha era</h1><p class="l hs">A heritage resort at the foot of Lohagad Fort near Lonavla, where tents, royal carts and a wada carry the look and feel of the Swarajya, with every modern comfort inside.</p><p class="hs"><a class="btn" href="#stays">Enter the Chavni</a></p></div>
+<div class="w"><div><p class="mr hs" style="font-size:22px;margin:0 0 10px">॥ स्वराज्याच्या पायथ्याशी ॥</p><h1 id="ht">Live a night in the Maratha era</h1><p class="l hs">A heritage resort at the foot of Lohagad Fort near Lonavla, where tents, royal carts and a wada carry the look and feel of the Swarajya, with every modern comfort inside.</p><p class="hs"><a class="btn" href="#stays">Enter the Chavni</a></p></div>
 <div class="glass hs"><div><strong data-c="5">0</strong>ways to stay</div><div><strong data-c="4">0</strong>meals a day included</div><div><strong>1 pm</strong>check in</div><div><strong>11 am</strong>check out</div></div></div><div class="scr"></div></header>
 
 <style>
@@ -79,7 +80,7 @@ nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1p
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
 <style>
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:250px;gap:16px;margin-top:40px;perspective:1200px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:250px;gap:16px;margin-top:40px;perspective:1200px;grid-auto-flow:dense}
 .tile{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;transform-style:preserve-3d}
 .tile:hover{box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 1px var(--gold)}
 .tile.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(26,7,9,.92))}
