@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chavni Lohagad demo</title>
+<meta name="claude:search" content="A demo website for a heritage resort at the foot of Lohagad Fort, built in a bento grid and minimal style with soft glass panels over photos. Visitors browse stays like tents, caravans and a wada with prices, meals, activities and a booking enquiry form.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe9df,#14120f);--card:light-dark(#fffaf2,#1f1c18);--ink:light-dark(#1c1915,#f1ebe1);--mute:light-dark(#625a50,#b3a99b);--acc:#e0661b;--for:light-dark(#2f4a2f,#9cc39a);--line:light-dark(#ddd3c4,#332e28);--r:22px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px)}
+a{color:inherit}.w{max-width:1240px;margin:auto;padding:0 18px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section{padding:72px 0}html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+nav{position:fixed;inset:12px 12px auto;z-index:9;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(20,18,15,.35);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.18);color:#fff;max-width:1216px;margin:auto}
+nav b{font-family:"Rozha One",serif;font-weight:400;font-size:22px;margin-right:auto}
+nav a.l{text-decoration:none;font-weight:600;opacity:.9}
+@media(max-width:760px){nav a.l{display:none}}
+.hero{position:relative;height:min(92vh,820px);min-height:540px;color:#fff;display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.05) 40%,rgba(0,0,0,.7))}
+.hero .w{position:relative;z-index:1;width:100%;padding-bottom:48px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(42px,7vw,84px)}
+.hero p{font-size:19px;max-width:34em;opacity:.95}
+.mr{font-size:17px;opacity:.85;margin:0 0 8px}
+.glass{background:rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.25);border-radius:var(--r);padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.glass div{font-size:14px;opacity:.9}.glass strong{display:block;font-size:26px;font-family:"Rozha One",serif;font-weight:400}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}}
+</style>
+<nav><b>Chavni</b><a class="l" href="#stays">Stays</a><a class="l" href="#life">Experiences</a><a class="l" href="#inc">Inclusions</a><a class="btn" href="#book">Book a stay</a></nav>
+<header class="hero"><img src="hero.jpg" alt="Chavni tents and caravans under Lohagad Fort at sunset">
+<div class="w"><div><p class="mr">॥ नमस्कार ॥</p><h1>Live a night in the Maratha era</h1><p>A heritage resort at the foot of Lohagad Fort near Lonavla, where tents, royal carts and a wada carry the look and feel of the Swarajya, with every modern comfort inside.</p><a class="btn" href="#stays">See the stays</a></div>
+<div class="glass"><div><strong>5</strong>ways to stay</div><div><strong>4</strong>meals a day included</div><div><strong>1 pm</strong>check in</div><div><strong>11 am</strong>check out</div></div></div></header>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:240px;gap:14px;margin-top:32px}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.tile.ph{color:#fff;border:0}
+.tile.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.75))}
+.tile .cap{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.tile h3{font-size:clamp(24px,2.6vw,32px)}
+.tile .pr{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-weight:600;font-size:14px}
+.tile .tag{font-size:14px;opacity:.9}
+.tile button{all:unset;position:absolute;inset:0;z-index:2;cursor:pointer;border-radius:var(--r)}
+.tile button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.tile img{transition:transform .5s}.tile:hover img{transform:scale(1.05)}
+.big{grid-column:span 2;grid-row:span 2}.wide{grid-column:span 2}
+.txt{padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.txt p{margin:0;color:var(--mute)}
+.txt .n{font-family:"Rozha One",serif;font-size:56px;line-height:1;color:var(--acc)}
+.acc{background:var(--acc);color:#fff;border:0}.acc p{color:#fff;opacity:.9}.acc .n{color:#fff}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}}
+@media(max-width:520px){.bento{grid-template-columns:1fr}.big,.wide{grid-column:span 1}.big{grid-row:span 2}}
+</style>
+<section id="stays"><div class="w"><h2>Choose your quarters</h2><p style="color:var(--mute);max-width:40em">Every price is per night for two, with all meals (APAI). Tap a stay for size, extras and what's in the room.</p>
+<div class="bento" id="bento"></div></div></section>
+
+<style>
+dialog{border:0;border-radius:var(--r);padding:0;max-width:640px;width:calc(100% - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5);backdrop-filter:blur(6px)}
+dialog .im{height:240px}
+dialog .bd{padding:22px}
+dialog ul{columns:2;padding-left:18px;margin:12px 0;color:var(--mute)}
+dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:22px;cursor:pointer}
+.price{font-size:26px;font-family:"Rozha One",serif}
+@media(max-width:520px){dialog ul{columns:1}}
+</style>
+<dialog id="dlg"></dialog>
+
+<style>
+#life{background:var(--for);color:light-dark(#f1ebe1,#14120f)}
+#life .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+#life .c{border-radius:var(--r);padding:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+#life .c h3{font-size:24px;margin-bottom:6px}#life .c p{margin:0;opacity:.85}
+#life .ph{border-radius:var(--r);overflow:hidden;grid-row:span 2;min-height:260px}
+.req{font-size:13px;opacity:.8;margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.2)}
+@media(max-width:900px){#life .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#life .g{grid-template-columns:1fr}}
+</style>
+<section id="life"><div class="w"><h2>Days at the fort's foot</h2><p style="max-width:40em;opacity:.9">Included with every stay, plus guided treks and village tours you can book ahead.</p>
+<div class="g" id="lg"></div></div></section>
+
+<style>
+#inc .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:28px}
+.meals{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row b{font-weight:600}.row span{color:var(--mute)}
+.pool{border-radius:var(--r);overflow:hidden;position:relative;min-height:320px;color:#fff}
+.pool .cap{position:absolute;left:18px;bottom:16px;right:18px;padding:16px;border-radius:16px;background:rgba(20,18,15,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+@media(max-width:760px){#inc .g{grid-template-columns:1fr}}
+</style>
+<section id="inc"><div class="w"><h2>Four meals, one pool, no rush</h2>
+<div class="g"><div class="meals"><div id="ml"></div><p style="color:var(--mute);margin:12px 0 0">Maharashtrian, South Indian and North Indian, served at Randhan Haat and the Royal Dining Deck.</p></div>
+<div class="pool"><img src="pool.jpg" alt="Swimming pool beside the heritage buildings"><div class="cap"><h3 style="font-size:26px">Pool with jacuzzi</h3>Open 9 am to 7 pm, every day</div></div></div></div></section>
+
+<style>
+#book{background:#1c1915;color:#f1ebe1;padding:0}
+#book .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0}
+#book .ph{min-height:420px}
+#book form{padding:48px 32px;display:grid;gap:14px;align-content:center}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{font:inherit;font-size:16px;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid #4a433a;background:#2a2621;color:#f1ebe1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#est{font-family:"Rozha One",serif;font-size:30px;color:#f39a5c}
+#ok{color:#9cc39a;min-height:1.5em}
+@media(max-width:760px){#book .w{grid-template-columns:1fr}#book .ph{min-height:240px}#book form{padding:32px 18px}}
+footer{padding:28px 0;color:var(--mute);font-size:14px}
+</style>
+<section id="book"><div class="w"><div class="ph"><img src="night.jpg" alt="Chavni courtyard lit by fire torches at dusk"></div>
+<form id="f"><h2>Plan your stay</h2>
+<label>Stay<select id="s"></select></label>
+<div class="two"><label>Check in<input type="date" id="d" required></label><label>Nights<input type="number" id="n" min="1" max="14" value="1"></label></div>
+<div class="two"><label>Extra guests 6–12<input type="number" id="k" min="0" max="6" value="0"></label><label>Extra guests 12+<input type="number" id="a" min="0" max="6" value="0"></label></div>
+<div>Estimated total incl. 18% GST<div id="est"></div></div>
+<button class="btn" type="submit">Send enquiry</button><div id="ok" role="status"></div>
+<small style="opacity:.7">Demo form: it doesn't send anything yet.</small></form></div></section>
+<footer><div class="w">Chavni, at the foot of Lohagad Fort, near Lonavla, Maharashtra · Demo website built from the brochure</div></footer>
+
+<script>{
+const stays=[
+{id:'sarja',n:'Sarja Raja',t:'Mini carts on the high ground',p:7600,sz:'130 sq ft',im:'sarja',d:'Charming mini carts tucked on the higher ground of the resort, for guests who want something different and immersive.',c:'big'},
+{id:'rahuti',n:'Rahuti Tent',t:'Budget heritage tents',p:9500,sz:'225 sq ft + 100 sq ft sit-out',im:'rahuti',d:'Luxury double-occupancy tents with attached washroom and an open-air front space. The budget-friendly heritage experience.',c:''},
+{id:'royalrahuti',n:'Royal Rahuti',t:'Larger royal tents',p:14000,sz:'350–400 sq ft + 100 sq ft sit-out',im:'royalrahuti',d:'Royal tents with more comfort than the regular Rahuti, attached washroom and open-air front space.',c:''},
+{id:'royalcart',n:'Royal Cart',t:'Private royal caravan',p:15000,sz:'400 sq ft',im:'royalcart',d:'A private royal caravan with attached washroom, rich interiors and wide valley views.',c:'wide'},
+{id:'wada',n:'Yashwantrao Wada',t:'2 bedrooms, private pool, 6 guests',p:40000,sz:'1000 sq ft + 200 sq ft sit-out',im:'wada',d:'A heritage courtyard home for two or three families: two AC bedrooms, a hall, kitchen and dining, balconies and a private swimming pool. Price covers 6 guests.',c:'big',wada:1}];
+const am=['King and queen size beds','Attached washroom','Sofa cum bed','Tea, coffee and water','History books','Wi-Fi','Hot and cold AC','Intercom and TV','Outdoor sit-out'];
+const amW=['2 AC bedrooms','Private swimming pool','2 attached washrooms','Living room','Kitchen and dining','Rooms with balcony','Tea, coffee and water','History books','Wi-Fi, intercom and TV'];
+const rs=x=>'₹'+Math.round(x).toLocaleString('en-IN');
+const tiles=[];
+stays.forEach((s,i)=>{tiles.push(`<div class="tile ph ${s.c}"><img src="${s.im}.jpg" alt="${s.n}"><div class="cap"><div class="tag">${s.t}</div><h3>${s.n}</h3><span class="pr">${rs(s.p)} + tax${s.wada?' · 6 pax':''}</span></div><button data-i="${i}" aria-label="Details for ${s.n}"></button></div>`);
+ if(i==0)tiles.push(`<div class="tile txt acc"><div class="n">0–5</div><p>Kids under 5 stay free in every room.</p></div>`);
+ if(i==2)tiles.push(`<div class="tile txt"><div class="n">APAI</div><p>Breakfast, lunch, hi-tea and dinner are in every price.</p></div>`);
+});
+tiles.push(`<div class="tile ph wide"><img src="hall.jpg" alt="Wooden heritage hall"><div class="cap"><div class="tag">Inside the resort</div><h3>Heritage museum and halls</h3></div></div>`);
+bento.innerHTML=tiles.join('');
+const dlg=document.getElementById('dlg');
+bento.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=stays[b.dataset.i];
+ dlg.innerHTML=`<button class="x" aria-label="Close">×</button><div class="im"><img src="${s.im}.jpg" alt=""></div><div class="bd"><h3 style="font-size:34px">${s.n}</h3><p style="color:var(--mute)">${s.d}</p><div class="price">${rs(s.p)} + 18% GST = ${rs(s.p*1.18)}</div><small style="color:var(--mute)">Per night, ${s.wada?'6 guests':'2 guests'}, all meals · ${s.sz}</small><ul>${(s.wada?amW:am).map(x=>`<li>${x}</li>`).join('')}</ul><small style="color:var(--mute)">Extra guest: 0–5 free · 6–12 ₹3,500 + tax · 12+ ₹4,500 + tax</small><p><a class="btn" href="#book" data-b="${s.id}">Book ${s.n}</a></p></div>`;
+ dlg.showModal();});
+dlg.addEventListener('click',e=>{if(e.target==dlg||e.target.classList.contains('x'))dlg.close();const b=e.target.closest('[data-b]');if(b){sel.value=b.dataset.b;calc();dlg.close();}});
+const life=[['Horse riding','For adults and kids'],['Guided jungle walk','One to one and a half hours'],['Heritage museum','Maratha-era objects and stories'],['Indoor games','Table tennis, carrom, cards'],['Flora and fauna session','On screen, every evening'],['Lohagad and Visapur trek','Guided, on request',1],['Bhaja and Karla caves','Guided visit, on request',1],['Village tour','With local rural food, on request',1],['Jungle night trail','Meet the night forest, on request',1],['History storytelling','Lectures and art sessions',1]];
+lg.innerHTML=`<div class="ph"><img src="fire.jpg" alt="Fire pit seating on the lawn"></div>`+life.map(([h,p,r])=>`<div class="c"><h3>${h}${r?'<span class="req">Extra</span>':''}</h3><p>${p}</p></div>`).join('');
+ml.innerHTML=[['Buffet breakfast','8:30 – 10:30 am'],['Buffet lunch','1:00 – 3:00 pm'],['Hi-tea','5:30 – 6:30 pm'],['Buffet dinner','8:30 – 10:30 pm']].map(([a,b])=>`<div class="row"><b>${a}</b><span>${b}</span></div>`).join('');
+const sel=document.getElementById('s');sel.innerHTML=stays.map(s=>`<option value="${s.id}">${s.n} · ${rs(s.p)}</option>`).join('');
+const t=new Date();d.value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+function calc(){const s=stays.find(x=>x.id==sel.value),N=Math.max(1,+n.value||1);est.textContent=rs((s.p+(+k.value||0)*3500+(+a.value||0)*4500)*N*1.18);}
+f.addEventListener('input',calc);calc();
+f.addEventListener('submit',e=>{e.preventDefault();ok.textContent='Enquiry ready. In the live site this would go to WhatsApp or email.';});
+}</script>
+</body></html>
