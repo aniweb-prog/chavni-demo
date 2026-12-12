@@ -2,157 +2,226 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chavni Lohagad demo</title>
-<meta name="claude:search" content="A demo website for a heritage resort at the foot of Lohagad Fort, built in a bento grid and minimal style with soft glass panels over photos. Visitors browse stays like tents, caravans and a wada with prices, meals, activities and a booking enquiry form.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A royal, animated demo website for a heritage resort at the foot of Lohagad Fort, in deep maroon and gold with regal serif lettering. Visitors browse tents, caravans and a wada in a bento grid, see meals and experiences, and estimate a booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#efe9df,#14120f);--card:light-dark(#fffaf2,#1f1c18);--ink:light-dark(#1c1915,#f1ebe1);--mute:light-dark(#625a50,#b3a99b);--acc:#e0661b;--for:light-dark(#2f4a2f,#9cc39a);--line:light-dark(#ddd3c4,#332e28);--r:22px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#1a0709;--bg2:#2a0d10;--card:#2f1215;--ink:#f6ead2;--mute:#cdb994;--gold:#d8b45a;--gold2:#f3dc95;--acc:#e0661b;--line:rgba(216,180,90,.28);--r:22px;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-h2{font-size:clamp(32px,5vw,48px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cinzel Decorative","Cinzel",serif;font-weight:700;line-height:1.08;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}
+.gold{background:linear-gradient(100deg,#b8892e 0%,var(--gold2) 30%,#b8892e 55%,var(--gold2) 80%,#b8892e 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.mr{font-family:"Yatra One",serif;color:var(--gold)}
+.lab{font-family:Cinzel,serif;font-size:14px;color:var(--gold);letter-spacing:.04em}
 a{color:inherit}.w{max-width:1240px;margin:auto;padding:0 18px}
 img{display:block;width:100%;height:100%;object-fit:cover}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
-.btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-section{padding:72px 0}html{scroll-padding-top:80px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),#b8892e);color:#2a0d10;text-decoration:none;font:700 15px Cinzel,serif;border:0;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(216,180,90,.25);transition:transform .3s,box-shadow .3s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(216,180,90,.45)}.btn:hover::after{transform:translateX(120%)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+section{padding:96px 0;position:relative}html{scroll-padding-top:80px;scroll-behavior:smooth}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.orn{display:flex;align-items:center;gap:14px;color:var(--gold);margin-bottom:14px}.orn::before,.orn::after{content:"";height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gold))}.orn::after{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style></head><body>
 
 <style>
-nav{position:fixed;inset:12px 12px auto;z-index:9;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(20,18,15,.35);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.18);color:#fff;max-width:1216px;margin:auto}
-nav b{font-family:"Rozha One",serif;font-weight:400;font-size:22px;margin-right:auto}
-nav a.l{text-decoration:none;font-weight:600;opacity:.9}
-@media(max-width:760px){nav a.l{display:none}}
-.hero{position:relative;height:min(92vh,820px);min-height:540px;color:#fff;display:flex;align-items:flex-end}
-.hero>img{position:absolute;inset:0}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.05) 40%,rgba(0,0,0,.7))}
-.hero .w{position:relative;z-index:1;width:100%;padding-bottom:48px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
-.hero h1{font-size:clamp(42px,7vw,84px)}
-.hero p{font-size:19px;max-width:34em;opacity:.95}
-.mr{font-size:17px;opacity:.85;margin:0 0 8px}
-.glass{background:rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.25);border-radius:var(--r);padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.glass div{font-size:14px;opacity:.9}.glass strong{display:block;font-size:26px;font-family:"Rozha One",serif;font-weight:400}
-@media(max-width:760px){.hero .w{grid-template-columns:1fr}}
+#pre{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-items:center;transition:opacity .9s,visibility .9s}
+#pre.done{opacity:0;visibility:hidden}
+#pre div{text-align:center}
+#pre .mr{font-size:30px;opacity:0;animation:fade 1s .2s forwards}
+#pre h1{font-size:clamp(44px,9vw,90px);opacity:0;animation:fade 1.2s .6s forwards}
+#pre i{display:block;height:2px;margin:18px auto 0;width:0;background:linear-gradient(90deg,transparent,var(--gold2),transparent);animation:line 1.4s 1s forwards}
+@keyframes fade{from{opacity:0;letter-spacing:.3em;filter:blur(8px)}to{opacity:1;letter-spacing:.02em;filter:none}}
+@keyframes line{to{width:min(320px,70vw)}}
 </style>
-<nav><b>Chavni</b><a class="l" href="#stays">Stays</a><a class="l" href="#life">Experiences</a><a class="l" href="#inc">Inclusions</a><a class="btn" href="#book">Book a stay</a></nav>
-<header class="hero"><img src="hero.jpg" alt="Chavni tents and caravans under Lohagad Fort at sunset">
-<div class="w"><div><p class="mr">॥ नमस्कार ॥</p><h1>Live a night in the Maratha era</h1><p>A heritage resort at the foot of Lohagad Fort near Lonavla, where tents, royal carts and a wada carry the look and feel of the Swarajya, with every modern comfort inside.</p><a class="btn" href="#stays">See the stays</a></div>
-<div class="glass"><div><strong>5</strong>ways to stay</div><div><strong>4</strong>meals a day included</div><div><strong>1 pm</strong>check in</div><div><strong>11 am</strong>check out</div></div></div></header>
+<div id="pre"><div><div class="mr">॥ नमस्कार ॥</div><h1 class="gold">Chavni</h1><i></i></div></div>
 
 <style>
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:240px;gap:14px;margin-top:32px}
-.tile{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.tile.ph{color:#fff;border:0}
-.tile.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.75))}
-.tile .cap{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
-.tile h3{font-size:clamp(24px,2.6vw,32px)}
-.tile .pr{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-weight:600;font-size:14px}
-.tile .tag{font-size:14px;opacity:.9}
-.tile button{all:unset;position:absolute;inset:0;z-index:2;cursor:pointer;border-radius:var(--r)}
-.tile button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
-.tile img{transition:transform .5s}.tile:hover img{transform:scale(1.05)}
-.big{grid-column:span 2;grid-row:span 2}.wide{grid-column:span 2}
-.txt{padding:22px;display:flex;flex-direction:column;justify-content:space-between}
-.txt p{margin:0;color:var(--mute)}
-.txt .n{font-family:"Rozha One",serif;font-size:56px;line-height:1;color:var(--acc)}
-.acc{background:var(--acc);color:#fff;border:0}.acc p{color:#fff;opacity:.9}.acc .n{color:#fff}
-@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}}
-@media(max-width:520px){.bento{grid-template-columns:1fr}.big,.wide{grid-column:span 1}.big{grid-row:span 2}}
+nav{position:fixed;inset:12px 12px auto;z-index:9;display:flex;align-items:center;gap:22px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(26,7,9,.4);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid var(--line);max-width:1216px;margin:auto;transition:background .4s}
+nav.s{background:rgba(26,7,9,.85)}
+nav b{font:900 24px "Cinzel Decorative",serif;margin-right:auto}
+nav a.l{text-decoration:none;font:500 15px Cinzel,serif;position:relative}
+nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .35s}nav a.l:hover::after{transform:scaleX(1)}
+@media(max-width:780px){nav a.l{display:none}}
+.hero{position:relative;height:100vh;min-height:600px;max-height:1000px;display:flex;align-items:flex-end;overflow:hidden}
+.hero .bgw{position:absolute;inset:-6% 0 0;will-change:transform}
+.hero .bgw img{animation:kb 22s ease-out forwards;transform-origin:60% 40%}
+@keyframes kb{from{transform:scale(1.25)}to{transform:scale(1.02)}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 100%,rgba(26,7,9,.9),transparent 60%),linear-gradient(180deg,rgba(26,7,9,.45),transparent 30%,rgba(26,7,9,.95))}
+#dust{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero .w{position:relative;z-index:2;width:100%;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}
+.hero h1{font-size:clamp(42px,7vw,92px);line-height:1}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(4deg);filter:blur(6px)}
+.go .hero h1 span{animation:up 1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none;filter:none}}
+.hero p.l{font-size:21px;max-width:32em}
+.hs{opacity:0;transform:translateY(20px);transition:1s 1.4s}.go .hs{opacity:1;transform:none}
+.glass{background:rgba(255,240,210,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.glass div{font-size:16px;color:var(--mute)}.glass strong{display:block;font:700 34px "Cinzel Decorative",serif;color:var(--gold2)}
+.scr{position:absolute;left:50%;bottom:18px;z-index:2;width:26px;height:42px;border:1px solid var(--gold);border-radius:20px;transform:translateX(-50%)}
+.scr::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold2);animation:sc 1.8s infinite}
+@keyframes sc{to{transform:translateY(16px);opacity:0}}
+@media(max-width:780px){.hero .w{grid-template-columns:1fr}.scr{display:none}}
 </style>
-<section id="stays"><div class="w"><h2>Choose your quarters</h2><p style="color:var(--mute);max-width:40em">Every price is per night for two, with all meals (APAI). Tap a stay for size, extras and what's in the room.</p>
+<nav id="nav"><b class="gold">Chavni</b><a class="l" href="#stays">Stays</a><a class="l" href="#life">Experiences</a><a class="l" href="#inc">Inclusions</a><a class="btn" href="#book">Book a stay</a></nav>
+<header class="hero"><div class="bgw" id="hbg"><img src="https://chavni.com/wp-content/uploads/2023/12/JPEG-image-scaled.jpeg" data-f="hero.jpg" alt="Chavni resort beneath Lohagad Fort"></div><canvas id="dust"></canvas>
+<div class="w"><div><p class="mr hs" style="font-size:22px;margin:0 0 10px">॥ स्वराज्याच्या पायथ्याशी ॥</p><h1 class="gold" id="ht">Live a night in the Maratha era</h1><p class="l hs">A heritage resort at the foot of Lohagad Fort near Lonavla, where tents, royal carts and a wada carry the look and feel of the Swarajya, with every modern comfort inside.</p><p class="hs"><a class="btn" href="#stays">Enter the Chavni</a></p></div>
+<div class="glass hs"><div><strong data-c="5">0</strong>ways to stay</div><div><strong data-c="4">0</strong>meals a day included</div><div><strong>1 pm</strong>check in</div><div><strong>11 am</strong>check out</div></div></div><div class="scr"></div></header>
+
+<style>
+.mq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:16px 0}
+.mq div{display:flex;gap:48px;width:max-content;animation:mq 40s linear infinite;font:400 26px "Yatra One",serif;color:var(--gold)}
+.mq span::after{content:"✦";margin-left:48px;color:var(--acc);font-size:16px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:250px;gap:16px;margin-top:40px;perspective:1200px}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;transform-style:preserve-3d}
+.tile:hover{box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 1px var(--gold)}
+.tile.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(26,7,9,.92))}
+.tile .cap{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;transition:transform .5s}.tile:hover .cap{transform:translateY(-6px)}
+.tile h3{font-size:clamp(22px,2.4vw,30px)}
+.tile .pr{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:999px;border:1px solid var(--gold);color:var(--gold2);font:600 14px Cinzel,serif;background:rgba(26,7,9,.4);backdrop-filter:blur(8px)}
+.tile .tag{color:var(--mute);font-style:italic}
+.tile button{all:unset;position:absolute;inset:0;z-index:2;cursor:pointer;border-radius:var(--r)}
+.tile button:focus-visible{outline:3px solid var(--gold2);outline-offset:-3px}
+.tile img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.tile:hover img{transform:scale(1.08)}
+.big{grid-column:span 2;grid-row:span 2}.wide{grid-column:span 2}
+.txt{padding:24px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 100% 0,rgba(216,180,90,.18),transparent 60%),var(--card)}
+.txt p{margin:0;color:var(--mute)}
+.txt .n{font:900 58px/1 "Cinzel Decorative",serif}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:210px}}
+@media(max-width:520px){.bento{grid-template-columns:1fr}.big,.wide{grid-column:span 1}}
+</style>
+<section id="stays"><div class="w"><div class="orn lab rv">Accommodations</div><h2 class="gold rv">Choose your royal quarters</h2><p class="rv" style="color:var(--mute);max-width:40em">Every price is per night for two, with all four meals. Tap a stay to see its size, extras and what waits inside.</p>
 <div class="bento" id="bento"></div></div></section>
 
 <style>
-dialog{border:0;border-radius:var(--r);padding:0;max-width:640px;width:calc(100% - 24px);background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.5);backdrop-filter:blur(6px)}
-dialog .im{height:240px}
-dialog .bd{padding:22px}
+dialog{border:1px solid var(--line);border-radius:var(--r);padding:0;max-width:660px;width:calc(100% - 24px);background:var(--bg2);color:var(--ink);opacity:0;transform:translateY(30px) scale(.97);transition:opacity .4s,transform .4s,overlay .4s allow-discrete,display .4s allow-discrete}
+dialog[open]{opacity:1;transform:none}
+@starting-style{dialog[open]{opacity:0;transform:translateY(30px) scale(.97)}}
+dialog::backdrop{background:rgba(10,2,3,.7);backdrop-filter:blur(6px)}
+dialog .im{height:260px}dialog .bd{padding:24px}
 dialog ul{columns:2;padding-left:18px;margin:12px 0;color:var(--mute)}
-dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:22px;cursor:pointer}
-.price{font-size:26px;font-family:"Rozha One",serif}
+dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(26,7,9,.6);color:var(--gold2);font-size:22px;cursor:pointer}
+.price{font:700 26px "Cinzel Decorative",serif;color:var(--gold2)}
 @media(max-width:520px){dialog ul{columns:1}}
 </style>
 <dialog id="dlg"></dialog>
 
 <style>
-#life{background:var(--for);color:light-dark(#f1ebe1,#14120f)}
-#life .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
-#life .c{border-radius:var(--r);padding:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
-#life .c h3{font-size:24px;margin-bottom:6px}#life .c p{margin:0;opacity:.85}
-#life .ph{border-radius:var(--r);overflow:hidden;grid-row:span 2;min-height:260px}
-.req{font-size:13px;opacity:.8;margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.2)}
+.gal{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
+.gal .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line)}
+.gal .ph img{transform:scale(1.15);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}.gal .in img{transform:scale(1)}
+.gal p{color:var(--mute)}
+@media(max-width:780px){.gal{grid-template-columns:1fr}}
+</style>
+<section style="background:var(--bg2)"><div class="w gal"><div class="ph rv"><img src="https://chavni.com/wp-content/uploads/2026/11/shivshahi-museum.jpeg" data-f="hall.jpg" alt="Shivshahi museum at Chavni"></div>
+<div class="rv"><div class="orn lab">Shivshahi museum</div><h2 class="gold">History you can walk through</h2><p>Arms, artefacts and stories from the age of Chhatrapati Shivaji Maharaj, a short walk from your tent. Every room keeps history books too, for slow evenings under the fort.</p></div></div></section>
+
+<style>
+#life .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+#life .c{border-radius:var(--r);padding:22px;background:var(--card);border:1px solid var(--line);transition:transform .4s,border-color .4s}
+#life .c:hover{transform:translateY(-6px);border-color:var(--gold)}
+#life .c h3{font:700 21px Cinzel,serif;margin-bottom:6px;color:var(--gold2)}#life .c p{margin:0;color:var(--mute)}
+#life .ph{border-radius:var(--r);overflow:hidden;grid-row:span 2;min-height:280px}
+.req{font:600 12px Cinzel,serif;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--acc);color:#fff;vertical-align:middle}
 @media(max-width:900px){#life .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#life .g{grid-template-columns:1fr}}
 </style>
-<section id="life"><div class="w"><h2>Days at the fort's foot</h2><p style="max-width:40em;opacity:.9">Included with every stay, plus guided treks and village tours you can book ahead.</p>
+<section id="life"><div class="w"><div class="orn lab rv">Facilities and excursions</div><h2 class="gold rv">Days at the fort's foot</h2><p class="rv" style="max-width:40em;color:var(--mute)">Included with every stay, plus guided treks and village tours you can book ahead.</p>
 <div class="g" id="lg"></div></div></section>
 
 <style>
-#inc .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:28px}
-.meals{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
-.row b{font-weight:600}.row span{color:var(--mute)}
-.pool{border-radius:var(--r);overflow:hidden;position:relative;min-height:320px;color:#fff}
-.pool .cap{position:absolute;left:18px;bottom:16px;right:18px;padding:16px;border-radius:16px;background:rgba(20,18,15,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-@media(max-width:760px){#inc .g{grid-template-columns:1fr}}
+#inc{background:var(--bg2)}
+#inc .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:36px}
+.meals{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row b{font:500 18px Cinzel,serif}.row span{color:var(--gold2)}
+.pool{border-radius:var(--r);overflow:hidden;position:relative;min-height:340px}
+.pool .cap{position:absolute;left:18px;bottom:16px;right:18px;padding:18px;border-radius:16px;background:rgba(26,7,9,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line)}
+@media(max-width:780px){#inc .g{grid-template-columns:1fr}}
 </style>
-<section id="inc"><div class="w"><h2>Four meals, one pool, no rush</h2>
-<div class="g"><div class="meals"><div id="ml"></div><p style="color:var(--mute);margin:12px 0 0">Maharashtrian, South Indian and North Indian, served at Randhan Haat and the Royal Dining Deck.</p></div>
-<div class="pool"><img src="pool.jpg" alt="Swimming pool beside the heritage buildings"><div class="cap"><h3 style="font-size:26px">Pool with jacuzzi</h3>Open 9 am to 7 pm, every day</div></div></div></div></section>
+<section id="inc"><div class="w"><div class="orn lab rv">Package inclusions</div><h2 class="gold rv">A royal table, four times a day</h2>
+<div class="g"><div class="meals rv"><div id="ml"></div><p style="color:var(--mute);margin:14px 0 0">Maharashtrian, South Indian and North Indian, served at Randhan Haat and the Royal Dining Deck. Pool with jacuzzi open 9 am to 7 pm.</p></div>
+<div class="pool rv"><img src="https://chavni.com/wp-content/uploads/2026/11/royal-dining.jpeg" data-f="pool.jpg" alt="Royal dining at Chavni"><div class="cap"><h3 style="font-size:24px">Royal Dining Deck</h3><span style="color:var(--mute)">Dinner under the Sahyadri sky</span></div></div></div></div></section>
 
 <style>
-#book{background:#1c1915;color:#f1ebe1;padding:0}
-#book .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0}
-#book .ph{min-height:420px}
-#book form{padding:48px 32px;display:grid;gap:14px;align-content:center}
-label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input,select{font:inherit;font-size:16px;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid #4a433a;background:#2a2621;color:#f1ebe1}
+#book{padding:0}
+#book .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;max-width:none}
+#book .ph{min-height:480px;overflow:hidden}
+#book form{padding:56px clamp(18px,4vw,56px);display:grid;gap:14px;align-content:center;max-width:620px}
+label{display:grid;gap:6px;font:500 15px Cinzel,serif;color:var(--gold)}
+input,select{font:500 17px "Cormorant Garamond",serif;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#est{font-family:"Rozha One",serif;font-size:30px;color:#f39a5c}
-#ok{color:#9cc39a;min-height:1.5em}
-@media(max-width:760px){#book .w{grid-template-columns:1fr}#book .ph{min-height:240px}#book form{padding:32px 18px}}
-footer{padding:28px 0;color:var(--mute);font-size:14px}
+#est{font:900 36px "Cinzel Decorative",serif;color:var(--gold2)}
+#ok{color:var(--gold2);min-height:1.5em}
+@media(max-width:780px){#book .w{grid-template-columns:1fr}#book .ph{min-height:260px}}
+footer{padding:36px 0;color:var(--mute);font-size:16px;border-top:1px solid var(--line);text-align:center}
 </style>
 <section id="book"><div class="w"><div class="ph"><img src="night.jpg" alt="Chavni courtyard lit by fire torches at dusk"></div>
-<form id="f"><h2>Plan your stay</h2>
+<form id="f" class="rv"><div class="orn lab">Reservations</div><h2 class="gold">Plan your stay</h2>
 <label>Stay<select id="s"></select></label>
 <div class="two"><label>Check in<input type="date" id="d" required></label><label>Nights<input type="number" id="n" min="1" max="14" value="1"></label></div>
 <div class="two"><label>Extra guests 6–12<input type="number" id="k" min="0" max="6" value="0"></label><label>Extra guests 12+<input type="number" id="a" min="0" max="6" value="0"></label></div>
-<div>Estimated total incl. 18% GST<div id="est"></div></div>
+<div><span class="lab">Estimated total incl. 18% GST</span><div id="est"></div></div>
 <button class="btn" type="submit">Send enquiry</button><div id="ok" role="status"></div>
-<small style="opacity:.7">Demo form: it doesn't send anything yet.</small></form></div></section>
-<footer><div class="w">Chavni, at the foot of Lohagad Fort, near Lonavla, Maharashtra · Demo website built from the brochure</div></footer>
+<small style="color:var(--mute)">Demo form: it doesn't send anything yet.</small></form></div></section>
+<footer><span class="mr" style="font-size:22px">॥ जय भवानी ॥</span><br>Chavni, at the foot of Lohagad Fort, near Lonavla, Maharashtra · Pitch demo</footer>
 
 <script>{
+const U='https://chavni.com/wp-content/uploads/';
 const stays=[
-{id:'sarja',n:'Sarja Raja',t:'Mini carts on the high ground',p:7600,sz:'130 sq ft',im:'sarja',d:'Charming mini carts tucked on the higher ground of the resort, for guests who want something different and immersive.',c:'big'},
-{id:'rahuti',n:'Rahuti Tent',t:'Budget heritage tents',p:9500,sz:'225 sq ft + 100 sq ft sit-out',im:'rahuti',d:'Luxury double-occupancy tents with attached washroom and an open-air front space. The budget-friendly heritage experience.',c:''},
-{id:'royalrahuti',n:'Royal Rahuti',t:'Larger royal tents',p:14000,sz:'350–400 sq ft + 100 sq ft sit-out',im:'royalrahuti',d:'Royal tents with more comfort than the regular Rahuti, attached washroom and open-air front space.',c:''},
-{id:'royalcart',n:'Royal Cart',t:'Private royal caravan',p:15000,sz:'400 sq ft',im:'royalcart',d:'A private royal caravan with attached washroom, rich interiors and wide valley views.',c:'wide'},
-{id:'wada',n:'Yashwantrao Wada',t:'2 bedrooms, private pool, 6 guests',p:40000,sz:'1000 sq ft + 200 sq ft sit-out',im:'wada',d:'A heritage courtyard home for two or three families: two AC bedrooms, a hall, kitchen and dining, balconies and a private swimming pool. Price covers 6 guests.',c:'big',wada:1}];
+{id:'sarja',n:'Sarja Raja',t:'Mini carts on the high ground',p:7600,sz:'130 sq ft',im:U+'2023/12/sarja-raja.jpg',f:'sarja.jpg',d:'Charming mini carts tucked on the higher ground of the resort, for guests who want something different and immersive.',c:'big'},
+{id:'rahuti',n:'Rahuti Tent',t:'Budget heritage tents',p:9500,sz:'225 sq ft + 100 sq ft sit-out',im:U+'2023/06/rahuti-rooms-2.jpg',f:'rahuti.jpg',d:'Luxury double-occupancy tents with attached washroom and an open-air front space. The budget-friendly heritage experience.',c:''},
+{id:'royalrahuti',n:'Royal Rahuti',t:'Larger royal tents',p:14000,sz:'350–400 sq ft + 100 sq ft sit-out',im:U+'2026/10/royal-rahuti-1.jpeg',f:'royalrahuti.jpg',d:'Royal tents with more comfort than the regular Rahuti, attached washroom and open-air front space.',c:''},
+{id:'royalcart',n:'Royal Cart',t:'Private royal caravan',p:15000,sz:'400 sq ft',im:U+'2023/06/Royal-Cart-1.webp',f:'royalcart.jpg',d:'A private royal caravan with attached washroom, rich interiors and wide valley views.',c:'wide'},
+{id:'wada',n:'Yashwantrao Wada',t:'2 bedrooms, private pool, 6 guests',p:40000,sz:'1000 sq ft + 200 sq ft sit-out',im:U+'2023/06/Yashwant-Wada.jpg',f:'wada.jpg',d:'A heritage courtyard home for two or three families: two AC bedrooms, a hall, kitchen and dining, balconies and a private swimming pool. Price covers 6 guests.',c:'big',wada:1}];
 const am=['King and queen size beds','Attached washroom','Sofa cum bed','Tea, coffee and water','History books','Wi-Fi','Hot and cold AC','Intercom and TV','Outdoor sit-out'];
 const amW=['2 AC bedrooms','Private swimming pool','2 attached washrooms','Living room','Kitchen and dining','Rooms with balcony','Tea, coffee and water','History books','Wi-Fi, intercom and TV'];
 const rs=x=>'₹'+Math.round(x).toLocaleString('en-IN');
+const img=(s,f,a)=>`<img src="${s}" data-f="${f}" alt="${a}" loading="lazy">`;
+document.getElementById('mq').innerHTML=Array(2).fill(['लोहगड','विसापूर','भाजे लेणी','कार्ला लेणी','सह्याद्री','स्वराज्य','चावणी','रावटी','वाडा']).flat().map(x=>`<span>${x}</span>`).join('');
 const tiles=[];
-stays.forEach((s,i)=>{tiles.push(`<div class="tile ph ${s.c}"><img src="${s.im}.jpg" alt="${s.n}"><div class="cap"><div class="tag">${s.t}</div><h3>${s.n}</h3><span class="pr">${rs(s.p)} + tax${s.wada?' · 6 pax':''}</span></div><button data-i="${i}" aria-label="Details for ${s.n}"></button></div>`);
- if(i==0)tiles.push(`<div class="tile txt acc"><div class="n">0–5</div><p>Kids under 5 stay free in every room.</p></div>`);
- if(i==2)tiles.push(`<div class="tile txt"><div class="n">APAI</div><p>Breakfast, lunch, hi-tea and dinner are in every price.</p></div>`);
+stays.forEach((s,i)=>{tiles.push(`<div class="tile ph ${s.c} rv">${img(s.im,s.f,s.n)}<div class="cap"><div class="tag">${s.t}</div><h3>${s.n}</h3><span class="pr">${rs(s.p)} + tax${s.wada?' · 6 guests':''}</span></div><button data-i="${i}" aria-label="Details for ${s.n}"></button></div>`);
+ if(i==0)tiles.push(`<div class="tile txt rv"><div class="n gold">0–5</div><p>Children under five stay free in every room.</p></div>`);
+ if(i==2)tiles.push(`<div class="tile txt rv"><div class="n gold">APAI</div><p>Breakfast, lunch, hi-tea and dinner are in every price.</p></div>`);
 });
-tiles.push(`<div class="tile ph wide"><img src="hall.jpg" alt="Wooden heritage hall"><div class="cap"><div class="tag">Inside the resort</div><h3>Heritage museum and halls</h3></div></div>`);
+tiles.push(`<div class="tile ph wide rv">${img('caravan.jpg','caravan.jpg','Carts under Lohagad at dusk')}<div class="cap"><div class="tag">At dusk</div><h3>Lanterns along the cart trail</h3></div></div>`);
 bento.innerHTML=tiles.join('');
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName=='IMG'&&t.dataset.f&&!t.dataset.x){t.dataset.x=1;t.src=t.dataset.f}},true);
 const dlg=document.getElementById('dlg');
 bento.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=stays[b.dataset.i];
- dlg.innerHTML=`<button class="x" aria-label="Close">×</button><div class="im"><img src="${s.im}.jpg" alt=""></div><div class="bd"><h3 style="font-size:34px">${s.n}</h3><p style="color:var(--mute)">${s.d}</p><div class="price">${rs(s.p)} + 18% GST = ${rs(s.p*1.18)}</div><small style="color:var(--mute)">Per night, ${s.wada?'6 guests':'2 guests'}, all meals · ${s.sz}</small><ul>${(s.wada?amW:am).map(x=>`<li>${x}</li>`).join('')}</ul><small style="color:var(--mute)">Extra guest: 0–5 free · 6–12 ₹3,500 + tax · 12+ ₹4,500 + tax</small><p><a class="btn" href="#book" data-b="${s.id}">Book ${s.n}</a></p></div>`;
+ dlg.innerHTML=`<button class="x" aria-label="Close">×</button><div class="im">${img(s.im,s.f,'')}</div><div class="bd"><h3 class="gold" style="font-size:34px">${s.n}</h3><p style="color:var(--mute)">${s.d}</p><div class="price">${rs(s.p)} + 18% GST = ${rs(s.p*1.18)}</div><small style="color:var(--mute)">Per night, ${s.wada?'6 guests':'2 guests'}, all meals · ${s.sz}</small><ul>${(s.wada?amW:am).map(x=>`<li>${x}</li>`).join('')}</ul><small style="color:var(--mute)">Extra guest: 0–5 free · 6–12 ₹3,500 + tax · 12+ ₹4,500 + tax</small><p><a class="btn" href="#book" data-b="${s.id}">Book ${s.n}</a></p></div>`;
  dlg.showModal();});
 dlg.addEventListener('click',e=>{if(e.target==dlg||e.target.classList.contains('x'))dlg.close();const b=e.target.closest('[data-b]');if(b){sel.value=b.dataset.b;calc();dlg.close();}});
-const life=[['Horse riding','For adults and kids'],['Guided jungle walk','One to one and a half hours'],['Heritage museum','Maratha-era objects and stories'],['Indoor games','Table tennis, carrom, cards'],['Flora and fauna session','On screen, every evening'],['Lohagad and Visapur trek','Guided, on request',1],['Bhaja and Karla caves','Guided visit, on request',1],['Village tour','With local rural food, on request',1],['Jungle night trail','Meet the night forest, on request',1],['History storytelling','Lectures and art sessions',1]];
-lg.innerHTML=`<div class="ph"><img src="fire.jpg" alt="Fire pit seating on the lawn"></div>`+life.map(([h,p,r])=>`<div class="c"><h3>${h}${r?'<span class="req">Extra</span>':''}</h3><p>${p}</p></div>`).join('');
+const life=[['Horse riding','For adults and kids'],['Guided jungle walk','One to one and a half hours'],['Heritage museum','Maratha-era objects and stories'],['Indoor games','Table tennis, carrom, cards'],['Flora and fauna session','On screen, every evening'],['Lohagad and Visapur trek','Guided, on request',1],['Bhaja and Karla caves','Guided visit, on request',1],['Village tour','With local rural food',1],['Jungle night trail','Meet the night forest',1],['History storytelling','Lectures and art sessions',1]];
+lg.innerHTML=`<div class="ph rv">${img('fire.jpg','fire.jpg','Fire pit seating on the lawn')}</div>`+life.map(([h,p,r],i)=>`<div class="c rv" style="transition-delay:${(i%3)*.1}s"><h3>${h}${r?'<span class="req">Extra</span>':''}</h3><p>${p}</p></div>`).join('');
 ml.innerHTML=[['Buffet breakfast','8:30 – 10:30 am'],['Buffet lunch','1:00 – 3:00 pm'],['Hi-tea','5:30 – 6:30 pm'],['Buffet dinner','8:30 – 10:30 pm']].map(([a,b])=>`<div class="row"><b>${a}</b><span>${b}</span></div>`).join('');
 const sel=document.getElementById('s');sel.innerHTML=stays.map(s=>`<option value="${s.id}">${s.n} · ${rs(s.p)}</option>`).join('');
 const t=new Date();d.value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
-function calc(){const s=stays.find(x=>x.id==sel.value),N=Math.max(1,+n.value||1);est.textContent=rs((s.p+(+k.value||0)*3500+(+a.value||0)*4500)*N*1.18);}
+function calc(){const s=stays.find(x=>x.id==sel.value),N=Math.max(1,+n.value||1),v=(s.p+(+k.value||0)*3500+(+a.value||0)*4500)*N*1.18;est.textContent=rs(v);est.animate?.([{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:300});}
 f.addEventListener('input',calc);calc();
-f.addEventListener('submit',e=>{e.preventDefault();ok.textContent='Enquiry ready. In the live site this would go to WhatsApp or email.';});
+f.addEventListener('submit',e=>{e.preventDefault();ok.textContent='Enquiry ready. In the live site this goes straight to WhatsApp.';});
+
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ht=document.getElementById('ht');ht.innerHTML=ht.textContent.split(' ').map((w,i)=>`<span style="animation-delay:${.15+i*.12}s">${w}</span>`).join(' ');
+const start=()=>{pre.classList.add('done');document.body.classList.add('go');document.querySelectorAll('[data-c]').forEach(el=>{const T=+el.dataset.c;let i=0;const st=setInterval(()=>{el.textContent=++i;if(i>=T)clearInterval(st)},220)})};
+setTimeout(start,RM?0:2300);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{if(el.classList.contains('tile'))el.style.transitionDelay=(i%4)*.08+'s';io.observe(el)});
+const nav=document.getElementById('nav'),hbg=document.getElementById('hbg');
+addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('s',y>60);if(!RM&&y<innerHeight)hbg.style.transform=`translateY(${y*.35}px)`},{passive:true});
+if(!RM&&matchMedia('(hover:hover)').matches)bento.addEventListener('pointermove',e=>{const t=e.target.closest('.tile');if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg)`});
+bento.addEventListener('pointerout',e=>{const t=e.target.closest('.tile');if(t&&!t.contains(e.relatedTarget))t.style.transform=''});
+const cv=document.getElementById('dust'),cx=cv.getContext('2d');let P=[];
+const rsz=()=>{cv.width=cv.clientWidth;cv.height=cv.clientHeight;P=Array.from({length:Math.min(70,cv.width/18)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.8+.4,v:Math.random()*.35+.1,o:Math.random()*Math.PI*2}))};
+const ro=new ResizeObserver(rsz);ro.observe(cv);
+const loop=()=>{cx.clearRect(0,0,cv.width,cv.height);for(const p of P){p.y-=p.v;p.o+=.02;p.x+=Math.sin(p.o)*.3;if(p.y<-5){p.y=cv.height+5;p.x=Math.random()*cv.width}cx.globalAlpha=.4+Math.sin(p.o)*.35;cx.fillStyle='#f3dc95';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}requestAnimationFrame(loop)};
+if(!RM)loop();
 }</script>
 </body></html>
