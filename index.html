@@ -22,7 +22,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(216,180,90,.45)}.btn:hover::after{transform:translateX(120%)}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 section{padding:96px 0;position:relative}html{scroll-padding-top:80px;scroll-behavior:smooth}
-.tile.rv,.ph.rv,.pool.rv{clip-path:inset(100% 0 0 0);transform:scale(.96);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1),transform 1.3s cubic-bezier(.7,0,.2,1),opacity 1s}.tile.rv.in,.ph.rv.in,.pool.rv.in{clip-path:inset(0)}
+.tile.rv>img,.ph.rv>img,.pool.rv>img{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}.tile.rv.in>img,.ph.rv.in>img,.pool.rv.in>img{clip-path:inset(0)}
 .rv{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 .orn{display:flex;align-items:center;gap:14px;color:var(--gold);margin-bottom:14px}.orn::before,.orn::after{content:"";height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gold))}.orn::after{transform:scaleX(-1)}.orn::before,.orn::after{transition:width 1.4s .3s}.orn.rv:not(.in)::before,.orn.rv:not(.in)::after{width:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -237,7 +237,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ht=document.getElementById('ht');ht.innerHTML=ht.textContent.split(' ').map((w,i)=>`<span style="animation-delay:${.15+i*.12}s">${w}</span>`).join(' ');
 const start=()=>{pre.classList.add('done');document.body.classList.add('go');document.querySelectorAll('[data-c]').forEach(el=>{const T=+el.dataset.c;let i=0;const st=setInterval(()=>{el.textContent=++i;if(i>=T)clearInterval(st)},220)})};
 setTimeout(start,RM?0:2300);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05});
 document.querySelectorAll('.rv').forEach((el,i)=>{if(el.classList.contains('tile'))el.style.transitionDelay=(i%4)*.08+'s';io.observe(el)});
 const nav=document.getElementById('nav'),hbg=document.getElementById('hbg');
 addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('s',y>60);if(!RM&&y<innerHeight)hbg.style.transform=`translateY(${y*.35}px)`},{passive:true});
