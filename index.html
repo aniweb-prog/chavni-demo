@@ -3,13 +3,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chavni Lohagad demo</title>
 <meta name="claude:search" content="A royal, animated demo website for a heritage resort at the foot of Lohagad Fort, in deep maroon and gold with regal serif lettering. Visitors browse tents, caravans and a wada in a bento grid, see meals and experiences, and estimate a booking.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Yatra+One&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#1a0709;--bg2:#2a0d10;--card:#2f1215;--ink:#f6ead2;--mute:#cdb994;--gold:#d8b45a;--gold2:#f3dc95;--acc:#e0661b;--line:rgba(216,180,90,.28);--r:22px;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
-h1,h2,h3{font-family:"Cinzel Decorative","Cinzel",serif;font-weight:700;line-height:1.08;margin:0}
-h2{font-size:clamp(32px,5vw,52px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,serif;font-weight:400;letter-spacing:.06em;line-height:1.15;margin:0}
+h2{font-size:clamp(28px,4.2vw,46px)}
+.scr2{font:400 clamp(40px,6vw,64px)/1 "Pinyon Script",cursive;color:var(--gold2);display:block;margin-bottom:-6px;letter-spacing:0;text-transform:none}
 .gold{background:linear-gradient(100deg,#b8892e 0%,var(--gold2) 30%,#b8892e 55%,var(--gold2) 80%,#b8892e 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:-250% 0}}
 .mr{font-family:"Yatra One",serif;color:var(--gold)}
@@ -21,9 +22,12 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(216,180,90,.45)}.btn:hover::after{transform:translateX(120%)}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 section{padding:96px 0;position:relative}html{scroll-padding-top:80px;scroll-behavior:smooth}
-.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
-.orn{display:flex;align-items:center;gap:14px;color:var(--gold);margin-bottom:14px}.orn::before,.orn::after{content:"";height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gold))}.orn::after{transform:scaleX(-1)}
+.tile.rv,.ph.rv,.pool.rv{clip-path:inset(100% 0 0 0);transform:scale(.96);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1),transform 1.3s cubic-bezier(.7,0,.2,1),opacity 1s}.tile.rv.in,.ph.rv.in,.pool.rv.in{clip-path:inset(0)}
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.orn{display:flex;align-items:center;gap:14px;color:var(--gold);margin-bottom:14px}.orn::before,.orn::after{content:"";height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gold))}.orn::after{transform:scaleX(-1)}.orn::before,.orn::after{transition:width 1.4s .3s}.orn.rv:not(.in)::before,.orn.rv:not(.in)::after{width:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(243,220,149,.13),transparent 65%);pointer-events:none;z-index:50;mix-blend-mode:screen;transition:opacity .4s}
+.dots{position:absolute;z-index:3;right:18px;bottom:24px;display:flex;gap:8px}.dots i{width:28px;height:2px;background:rgba(243,220,149,.35);overflow:hidden;position:relative}.dots i.on::after{content:"";position:absolute;inset:0;background:var(--gold2);animation:bar 7s linear forwards;transform-origin:left}@keyframes bar{from{transform:scaleX(0)}}
 </style></head><body>
 
 <style>
@@ -31,7 +35,7 @@ section{padding:96px 0;position:relative}html{scroll-padding-top:80px;scroll-beh
 #pre.done{opacity:0;visibility:hidden}
 #pre div{text-align:center}
 #pre .mr{font-size:30px;opacity:0;animation:fade 1s .2s forwards}
-#pre h1{font-size:clamp(44px,9vw,90px);opacity:0;animation:fade 1.2s .6s forwards}
+#pre h1{font:400 clamp(70px,14vw,150px)/1 "Pinyon Script",cursive;opacity:0;animation:fade 1.2s .6s forwards}
 #pre i{display:block;height:2px;margin:18px auto 0;width:0;background:linear-gradient(90deg,transparent,var(--gold2),transparent);animation:line 1.4s 1s forwards}
 @keyframes fade{from{opacity:0;letter-spacing:.3em;filter:blur(8px)}to{opacity:1;letter-spacing:.02em;filter:none}}
 @keyframes line{to{width:min(320px,70vw)}}
@@ -41,18 +45,20 @@ section{padding:96px 0;position:relative}html{scroll-padding-top:80px;scroll-beh
 <style>
 nav{position:fixed;inset:12px 12px auto;z-index:9;display:flex;align-items:center;gap:22px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(26,7,9,.4);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid var(--line);max-width:1216px;margin:auto;transition:background .4s}
 nav.s{background:rgba(26,7,9,.85)}
-nav b{font:900 24px "Cinzel Decorative",serif;margin-right:auto}
+nav b{font:400 34px "Pinyon Script",cursive;margin-right:auto}
 nav a.l{text-decoration:none;font:500 15px Cinzel,serif;position:relative}
 nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .35s}nav a.l:hover::after{transform:scaleX(1)}
 @media(max-width:780px){nav a.l{display:none}}
 .hero{position:relative;height:100vh;min-height:600px;max-height:1000px;display:flex;align-items:flex-end;overflow:hidden}
 .hero .bgw{position:absolute;inset:-6% 0 0;will-change:transform}
-.hero .bgw img{animation:kb 22s ease-out forwards;transform-origin:60% 40%}
+.hero .bgw img{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease;transform-origin:60% 40%}.hero .bgw img.on{opacity:1;animation:kb 7s ease-out forwards}
+.mand{position:absolute;z-index:1;right:-12vmin;top:50%;width:90vmin;height:90vmin;margin-top:-45vmin;opacity:.22;animation:spin 120s linear infinite;pointer-events:none}.mand *{fill:none;stroke:#f3dc95;stroke-width:.35}.mand .d{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 4s 2.4s ease forwards}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes draw{to{stroke-dashoffset:0}}
 @keyframes kb{from{transform:scale(1.25)}to{transform:scale(1.02)}}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 100%,rgba(26,7,9,.9),transparent 60%),linear-gradient(180deg,rgba(26,7,9,.45),transparent 30%,rgba(26,7,9,.95))}
 #dust{position:absolute;inset:0;z-index:1;pointer-events:none}
 .hero .w{position:relative;z-index:2;width:100%;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}
-.hero h1{font-size:clamp(42px,7vw,92px);line-height:1}
+.hero h1{font-size:clamp(34px,5.6vw,74px);line-height:1.12;font-weight:400}
 .hero h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(4deg);filter:blur(6px)}
 .hero h1 span{background:linear-gradient(100deg,#c99a3c,#f7e4a6 45%,#c99a3c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;padding-bottom:.08em}
 .go .hero h1 span{animation:up 1s cubic-bezier(.2,.7,.2,1) forwards}
@@ -60,16 +66,16 @@ nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1p
 .hero p.l{font-size:21px;max-width:32em}
 .hs{opacity:0;transform:translateY(20px);transition:1s 1.4s}.go .hs{opacity:1;transform:none}
 .glass{background:rgba(255,240,210,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.glass div{font-size:16px;color:var(--mute)}.glass strong{display:block;font:700 34px "Cinzel Decorative",serif;color:var(--gold2)}
+.glass div{font-size:16px;color:var(--mute)}.glass strong{display:block;font:400 36px Cinzel,serif;color:var(--gold2)}
 .scr{position:absolute;left:50%;bottom:18px;z-index:2;width:26px;height:42px;border:1px solid var(--gold);border-radius:20px;transform:translateX(-50%)}
 .scr::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold2);animation:sc 1.8s infinite}
 @keyframes sc{to{transform:translateY(16px);opacity:0}}
 @media(max-width:780px){.hero .w{grid-template-columns:1fr}.scr{display:none}}
 </style>
 <nav id="nav"><b class="gold">Chavni</b><a class="l" href="#stays">Stays</a><a class="l" href="#life">Experiences</a><a class="l" href="#inc">Inclusions</a><a class="btn" href="#book">Book a stay</a></nav>
-<header class="hero"><div class="bgw" id="hbg"><img src="https://chavni.com/wp-content/uploads/2023/12/JPEG-image-scaled.jpeg" data-f="hero.jpg" alt="Chavni resort beneath Lohagad Fort"></div><canvas id="dust"></canvas>
-<div class="w"><div><p class="mr hs" style="font-size:22px;margin:0 0 10px">॥ स्वराज्याच्या पायथ्याशी ॥</p><h1 id="ht">Live a night in the Maratha era</h1><p class="l hs">A heritage resort at the foot of Lohagad Fort near Lonavla, where tents, royal carts and a wada carry the look and feel of the Swarajya, with every modern comfort inside.</p><p class="hs"><a class="btn" href="#stays">Enter the Chavni</a></p></div>
-<div class="glass hs"><div><strong data-c="5">0</strong>ways to stay</div><div><strong data-c="4">0</strong>meals a day included</div><div><strong>1 pm</strong>check in</div><div><strong>11 am</strong>check out</div></div></div><div class="scr"></div></header>
+<header class="hero"><div class="bgw" id="hbg"><img class="sl on" src="hero.jpg" alt="Chavni tents beneath Lohagad Fort"><img class="sl" src="https://chavni.com/wp-content/uploads/2023/06/Royal-Cart-1.webp" data-f="caravan.jpg" alt=""><img class="sl" src="https://chavni.com/wp-content/uploads/2023/06/Yashwant-Wada.jpg" data-f="wada.jpg" alt=""><img class="sl" src="https://chavni.com/wp-content/uploads/2026/10/royal-rahuti-1.jpeg" data-f="royalrahuti.jpg" alt=""></div><svg class="mand" viewBox="-100 -100 200 200" aria-hidden="true"><g id="mg"></g></svg><canvas id="dust"></canvas>
+<div class="w"><div><p class="mr hs" style="font-size:22px;margin:0 0 10px">॥ स्वराज्याच्या पायथ्याशी ॥</p><span class="scr2 hs" style="transition-delay:.4s">Swagat ahe</span><h1 id="ht">Live a night in the Maratha era</h1><p class="l hs">A heritage resort at the foot of Lohagad Fort near Lonavla, where tents, royal carts and a wada carry the look and feel of the Swarajya, with every modern comfort inside.</p><p class="hs"><a class="btn" href="#stays">Enter the Chavni</a></p></div>
+<div class="glass hs"><div><strong data-c="5">0</strong>ways to stay</div><div><strong data-c="4">0</strong>meals a day included</div><div><strong>1 pm</strong>check in</div><div><strong>11 am</strong>check out</div></div></div><div class="scr"></div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div></header><div id="glow"></div>
 
 <style>
 .mq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:16px 0}
@@ -94,11 +100,11 @@ nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1p
 .big{grid-column:span 2;grid-row:span 2}.wide{grid-column:span 2}
 .txt{padding:24px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 100% 0,rgba(216,180,90,.18),transparent 60%),var(--card)}
 .txt p{margin:0;color:var(--mute)}
-.txt .n{font:900 58px/1 "Cinzel Decorative",serif}
+.txt .n{font:400 58px/1 Cinzel,serif}
 @media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:210px}}
 @media(max-width:520px){.bento{grid-template-columns:1fr}.big,.wide{grid-column:span 1}}
 </style>
-<section id="stays"><div class="w"><div class="orn lab rv">Accommodations</div><h2 class="gold rv">Choose your royal quarters</h2><p class="rv" style="color:var(--mute);max-width:40em">Every price is per night for two, with all four meals. Tap a stay to see its size, extras and what waits inside.</p>
+<section id="stays"><div class="w"><div class="orn lab rv">Accommodations</div><h2 class="gold rv"><span class="scr2">Rajeshahi</span>Choose your royal quarters</h2><p class="rv" style="color:var(--mute);max-width:40em">Every price is per night for two, with all four meals. Tap a stay to see its size, extras and what waits inside.</p>
 <div class="bento" id="bento"></div></div></section>
 
 <style>
@@ -109,7 +115,7 @@ dialog::backdrop{background:rgba(10,2,3,.7);backdrop-filter:blur(6px)}
 dialog .im{height:260px}dialog .bd{padding:24px}
 dialog ul{columns:2;padding-left:18px;margin:12px 0;color:var(--mute)}
 dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(26,7,9,.6);color:var(--gold2);font-size:22px;cursor:pointer}
-.price{font:700 26px "Cinzel Decorative",serif;color:var(--gold2)}
+.price{font:400 26px Cinzel,serif;color:var(--gold2)}
 @media(max-width:520px){dialog ul{columns:1}}
 </style>
 <dialog id="dlg"></dialog>
@@ -122,19 +128,19 @@ dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-ra
 @media(max-width:780px){.gal{grid-template-columns:1fr}}
 </style>
 <section style="background:var(--bg2)"><div class="w gal"><div class="ph rv"><img src="https://chavni.com/wp-content/uploads/2026/11/shivshahi-museum.jpeg" data-f="hall.jpg" alt="Shivshahi museum at Chavni"></div>
-<div class="rv"><div class="orn lab">Shivshahi museum</div><h2 class="gold">History you can walk through</h2><p>Arms, artefacts and stories from the age of Chhatrapati Shivaji Maharaj, a short walk from your tent. Every room keeps history books too, for slow evenings under the fort.</p></div></div></section>
+<div class="rv"><div class="orn lab">Shivshahi museum</div><h2 class="gold"><span class="scr2">Itihas</span>History you can walk through</h2><p>Arms, artefacts and stories from the age of Chhatrapati Shivaji Maharaj, a short walk from your tent. Every room keeps history books too, for slow evenings under the fort.</p></div></div></section>
 
 <style>
 #life .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
 #life .c{border-radius:var(--r);padding:22px;background:var(--card);border:1px solid var(--line);transition:transform .4s,border-color .4s}
 #life .c:hover{transform:translateY(-6px);border-color:var(--gold)}
-#life .c h3{font:700 21px Cinzel,serif;margin-bottom:6px;color:var(--gold2)}#life .c p{margin:0;color:var(--mute)}
+#life .c h3{font:400 21px Cinzel,serif;margin-bottom:6px;color:var(--gold2)}#life .c p{margin:0;color:var(--mute)}
 #life .ph{border-radius:var(--r);overflow:hidden;grid-row:span 2;min-height:280px}
 .req{font:600 12px Cinzel,serif;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--acc);color:#fff;vertical-align:middle}
 @media(max-width:900px){#life .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#life .g{grid-template-columns:1fr}}
 </style>
-<section id="life"><div class="w"><div class="orn lab rv">Facilities and excursions</div><h2 class="gold rv">Days at the fort's foot</h2><p class="rv" style="max-width:40em;color:var(--mute)">Included with every stay, plus guided treks and village tours you can book ahead.</p>
+<section id="life"><div class="w"><div class="orn lab rv">Facilities and excursions</div><h2 class="gold rv"><span class="scr2">Anubhav</span>Days at the fort's foot</h2><p class="rv" style="max-width:40em;color:var(--mute)">Included with every stay, plus guided treks and village tours you can book ahead.</p>
 <div class="g" id="lg"></div></div></section>
 
 <style>
@@ -147,7 +153,7 @@ dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-ra
 .pool .cap{position:absolute;left:18px;bottom:16px;right:18px;padding:18px;border-radius:16px;background:rgba(26,7,9,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line)}
 @media(max-width:780px){#inc .g{grid-template-columns:1fr}}
 </style>
-<section id="inc"><div class="w"><div class="orn lab rv">Package inclusions</div><h2 class="gold rv">A royal table, four times a day</h2>
+<section id="inc"><div class="w"><div class="orn lab rv">Package inclusions</div><h2 class="gold rv"><span class="scr2">Mejvani</span>A royal table, four times a day</h2>
 <div class="g"><div class="meals rv"><div id="ml"></div><p style="color:var(--mute);margin:14px 0 0">Maharashtrian, South Indian and North Indian, served at Randhan Haat and the Royal Dining Deck. Pool with jacuzzi open 9 am to 7 pm.</p></div>
 <div class="pool rv"><img src="https://chavni.com/wp-content/uploads/2026/11/royal-dining.jpeg" data-f="pool.jpg" alt="Royal dining at Chavni"><div class="cap"><h3 style="font-size:24px">Royal Dining Deck</h3><span style="color:var(--mute)">Dinner under the Sahyadri sky</span></div></div></div></div></section>
 
@@ -159,13 +165,13 @@ dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-ra
 label{display:grid;gap:6px;font:500 15px Cinzel,serif;color:var(--gold)}
 input,select{font:500 17px "Cormorant Garamond",serif;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#est{font:900 36px "Cinzel Decorative",serif;color:var(--gold2)}
+#est{font:400 38px Cinzel,serif;color:var(--gold2)}
 #ok{color:var(--gold2);min-height:1.5em}
 @media(max-width:780px){#book .w{grid-template-columns:1fr}#book .ph{min-height:260px}}
 footer{padding:36px 0;color:var(--mute);font-size:16px;border-top:1px solid var(--line);text-align:center}
 </style>
 <section id="book"><div class="w"><div class="ph"><img src="night.jpg" alt="Chavni courtyard lit by fire torches at dusk"></div>
-<form id="f" class="rv"><div class="orn lab">Reservations</div><h2 class="gold">Plan your stay</h2>
+<form id="f" class="rv"><div class="orn lab">Reservations</div><h2 class="gold"><span class="scr2">Swagat</span>Plan your stay</h2>
 <label>Stay<select id="s"></select></label>
 <div class="two"><label>Check in<input type="date" id="d" required></label><label>Nights<input type="number" id="n" min="1" max="14" value="1"></label></div>
 <div class="two"><label>Extra guests 6–12<input type="number" id="k" min="0" max="6" value="0"></label><label>Extra guests 12+<input type="number" id="a" min="0" max="6" value="0"></label></div>
@@ -219,10 +225,17 @@ const nav=document.getElementById('nav'),hbg=document.getElementById('hbg');
 addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('s',y>60);if(!RM&&y<innerHeight)hbg.style.transform=`translateY(${y*.35}px)`},{passive:true});
 if(!RM&&matchMedia('(hover:hover)').matches)bento.addEventListener('pointermove',e=>{const t=e.target.closest('.tile');if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg)`});
 bento.addEventListener('pointerout',e=>{const t=e.target.closest('.tile');if(t&&!t.contains(e.relatedTarget))t.style.transform=''});
+
+const sl=[...document.querySelectorAll('.sl')],dt=[...document.querySelectorAll('#dots i')];let si=0;
+if(!RM)setInterval(()=>{sl[si].classList.remove('on');dt[si].classList.remove('on');si=(si+1)%sl.length;void sl[si].offsetWidth;sl[si].classList.add('on');void dt[si].offsetWidth;dt[si].classList.add('on')},7000);
+let m='';for(let i=0;i<24;i++){const a=i*15;m+=`<g transform="rotate(${a})"><path class="d" d="M0 -20 C 12 -40, 12 -60, 0 -92 C -12 -60, -12 -40, 0 -20"/><circle class="d" cy="-70" r="4"/></g>`}m+='<circle class="d" r="20"/><circle class="d" r="45"/><circle class="d" r="96"/><circle class="d" r="99"/>';mg.innerHTML=m;
+const gl=document.getElementById('glow');if(!RM&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{gl.style.transform=`translate(${e.clientX}px,${e.clientY}px)`},{passive:true});else gl.remove();
+document.querySelectorAll('.orn').forEach(o=>{o.classList.add('rv');io.observe(o)});
+
 const cv=document.getElementById('dust'),cx=cv.getContext('2d');let P=[];
-const rsz=()=>{cv.width=cv.clientWidth;cv.height=cv.clientHeight;P=Array.from({length:Math.min(70,cv.width/18)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.8+.4,v:Math.random()*.35+.1,o:Math.random()*Math.PI*2}))};
+const rsz=()=>{cv.width=cv.clientWidth;cv.height=cv.clientHeight;P=Array.from({length:Math.min(110,cv.width/12)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.8+.4,v:Math.random()*.35+.1,o:Math.random()*Math.PI*2}))};
 const ro=new ResizeObserver(rsz);ro.observe(cv);
-const loop=()=>{cx.clearRect(0,0,cv.width,cv.height);for(const p of P){p.y-=p.v;p.o+=.02;p.x+=Math.sin(p.o)*.3;if(p.y<-5){p.y=cv.height+5;p.x=Math.random()*cv.width}cx.globalAlpha=.4+Math.sin(p.o)*.35;cx.fillStyle='#f3dc95';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}requestAnimationFrame(loop)};
+const loop=()=>{cx.clearRect(0,0,cv.width,cv.height);for(const p of P){p.y-=p.v;p.o+=.02;p.x+=Math.sin(p.o)*.3;if(p.y<-5){p.y=cv.height+5;p.x=Math.random()*cv.width}cx.globalAlpha=.4+Math.sin(p.o)*.35;cx.fillStyle='#f3dc95';cx.shadowColor='#f3dc95';cx.shadowBlur=8;cx.beginPath();cx.arc(p.x,p.y,p.r*1.3,0,7);cx.fill()}requestAnimationFrame(loop)};
 if(!RM)loop();
 }</script>
 </body></html>
